@@ -698,6 +698,7 @@
   try {
     mState.view = localStorage.getItem("vg-media-view") || "main";
     mState.saga = localStorage.getItem("vg-media-saga") !== "off";
+    mState.sort = localStorage.getItem("vg-media-sort") || "";
   } catch (e) {}
   function sagas(list) {
     const byGroup = new Map();
@@ -718,6 +719,14 @@
       return out;
     });
   }
+  // v1.197: orden de 🎬 (el panel elige con cuál abre; aquí se puede cambiar)
+  const MSORT = {
+    actividad: (a, b) => (b.at || 0) - (a.at || 0),
+    agregado: (a, b) => (b.added || 0) - (a.added || 0) || (b.at || 0) - (a.at || 0),
+    az: (a, b) => String(a.title).localeCompare(String(b.title), "es", { sensitivity: "base", numeric: true }),
+    calificacion: (a, b) => (b.score || 0) - (a.score || 0) || (b.at || 0) - (a.at || 0),
+  };
+  const MSORT_L = { actividad: "🕒 Lo último que vi", agregado: "🆕 Agregados recientemente", az: "🔤 A-Z", calificacion: "⭐ Mejor calificados" };
   function renderMedia() {
     const sec = $("#media-view");
     if (!sec) return;
@@ -729,7 +738,7 @@
     const view = mState.view === "all" || (mState.view === "main" && mainCount) || count("status", mState.view) ? mState.view : mainCount ? "main" : "all";
     const inView = (x) => view === "all" || (view === "main" ? MAIN.includes(x.status) : x.status === view);
     const qn = mState.q.trim().toLowerCase();
-    const list = all.filter((x) => (!mState.type || x.type === mState.type || x.also === mState.type) && inView(x) && (!qn || `${x.title} ${x.alt || ""}`.toLowerCase().includes(qn))).sort((a, b) => (b.at || 0) - (a.at || 0));
+    const list = all.filter((x) => (!mState.type || x.type === mState.type || x.also === mState.type) && inView(x) && (!qn || `${x.title} ${x.alt || ""}`.toLowerCase().includes(qn))).sort(MSORT[mState.sort || data.mediaSort] || MSORT.actividad);
     const st = (x) => (x.status === "viendo" && x.type === "manga" ? "▶ Leyendo" : x.status === "terminado" && x.type === "manga" ? "✅ Leído" : MS[x.status] || x.status);
     sec.innerHTML = `<div class="media-filters">
         <button class="counter ${!mState.type ? "active" : ""}" data-mt=""><b>${all.length}</b> Todo</button>
@@ -737,6 +746,7 @@
       </div>
       <div class="media-filters toolbar">
         <select id="media-view-sel" aria-label="Qué mostrar">${mainCount ? `<option value="main" ${view === "main" ? "selected" : ""}>▶ Viendo y visto (${mainCount})</option>` : ""}${Object.entries(MS).filter(([k]) => count("status", k)).map(([k, l]) => `<option value="${k}" ${view === k ? "selected" : ""}>${l} (${count("status", k)})</option>`).join("")}<option value="all" ${view === "all" ? "selected" : ""}>Todo (${all.length})</option></select>
+        <select id="media-sort" aria-label="Orden">${Object.entries(MSORT_L).map(([k, l]) => `<option value="${k}" ${(mState.sort || data.mediaSort || "actividad") === k ? "selected" : ""}>${l}</option>`).join("")}</select>
         <label class="media-saga"><input type="checkbox" id="media-saga" ${mState.saga ? "checked" : ""}/> 🗂 Por saga</label>
         <input type="search" id="media-q" placeholder="Buscar anime, serie, película…" value="${esc(mState.q)}" />
       </div>
@@ -755,6 +765,13 @@
           </div></article>`;
       }).join("") || `<p class="muted">Nada con ese filtro.</p>`}</div>`;
     sec.querySelectorAll("[data-mt]").forEach((b) => b.addEventListener("click", () => ((mState.type = b.dataset.mt), renderMedia())));
+    sec.querySelector("#media-sort").addEventListener("change", (e) => {
+      mState.sort = e.target.value;
+      try {
+        localStorage.setItem("vg-media-sort", mState.sort);
+      } catch (x) {}
+      renderMedia();
+    });
     sec.querySelector("#media-view-sel").addEventListener("change", (e) => {
       mState.view = e.target.value;
       try {
@@ -854,6 +871,11 @@
     $("#game-platform").innerHTML += plats.map((p) => `<option>${esc(p)}</option>`).join("");
     $("#game-search").addEventListener("input", (e) => { state.search = e.target.value; state.shown = PAGE; renderGames(); });
     $("#game-platform").addEventListener("change", (e) => { state.platform = e.target.value; state.shown = PAGE; renderGames(); });
+    // v1.197: el orden con el que abre la lista lo eliges en el panel (Ajustes → Sitio web)
+    if (["az", "newest", "oldest"].includes(data.listSort)) {
+      state.sort = data.listSort;
+      document.querySelectorAll(".sort-btn").forEach((x) => x.classList.toggle("active", x.dataset.sort === state.sort));
+    }
     document.querySelectorAll(".sort-btn").forEach((b) => b.addEventListener("click", () => {
       state.sort = b.dataset.sort;
       state.shown = PAGE;
