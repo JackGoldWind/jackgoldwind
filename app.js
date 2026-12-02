@@ -440,6 +440,7 @@
       .sort((a, b) => {
         const byName = a.name.localeCompare(b.name, "es", { sensitivity: "base", numeric: true });
         if (state.sort === "newest") return (b.addedAt || 0) - (a.addedAt || 0) || byName;
+        if (state.sort === "changed") return (b.changedAt || b.addedAt || 0) - (a.changedAt || a.addedAt || 0) || byName;
         if (state.sort === "oldest") return (a.addedAt || 0) - (b.addedAt || 0) || byName;
         return byName;
       });
@@ -872,7 +873,7 @@
     $("#game-search").addEventListener("input", (e) => { state.search = e.target.value; state.shown = PAGE; renderGames(); });
     $("#game-platform").addEventListener("change", (e) => { state.platform = e.target.value; state.shown = PAGE; renderGames(); });
     // v1.197: el orden con el que abre la lista lo eliges en el panel (Ajustes → Sitio web)
-    if (["az", "newest", "oldest"].includes(data.listSort)) {
+    if (["az", "newest", "changed", "oldest"].includes(data.listSort)) {
       state.sort = data.listSort;
       document.querySelectorAll(".sort-btn").forEach((x) => x.classList.toggle("active", x.dataset.sort === state.sort));
     }
