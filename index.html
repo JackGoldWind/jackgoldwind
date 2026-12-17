@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#100d10" />
 <title>Jack Gold Wind</title>
 <link rel="icon" id="favicon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
 <meta name="description" content="Streamer/Gamer Nocturno" />
 <meta name="keywords" content="Gaming,Streamer,Creador de contenido,fedelobo,fedewolf" />
@@ -20,37 +24,46 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EW0LKE0911"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EW0LKE0911');</script>
 </head>
-<body>
+<body class="nova">
   <div id="bg-layer"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="hero">
-    <img id="avatar" class="avatar" alt="" hidden />
-    <h1 id="name"></h1>
-    <p id="bio" class="bio"></p>
-    <nav id="links" class="links"></nav>
-    <div id="contact" class="contact"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker"><span class="kicker-line"></span> PLAYER PROFILE <span class="kicker-line"></span></div>
+      <img id="avatar" class="avatar" alt="" hidden />
+      <h1 id="name"></h1>
+      <p id="bio" class="bio"></p>
+      <nav id="links" class="links"></nav>
+      <div id="contact" class="contact"></div>
+      <div class="hero-stamp" aria-hidden="true"><span>JG</span><small>EST. 2024</small></div>
+    </div>
   </header>
 
   <div class="page-grid">
   <main>
-    <section id="calendar">
-      <h2>📅 Calendario de eventos</h2>
+    <section id="calendar" class="panel-section">
+      <div class="section-label"><span>01</span> AGENDA</div>
+      <h2>Calendario de eventos</h2>
       <div id="events" class="events"></div>
     </section>
 
-    <section id="playing" hidden>
+    <section id="playing" hidden class="panel-section">
+      <div class="section-label"><span>02</span> EN ROTACIÓN</div>
       <div class="section-head">
-        <h2>🕹️ Jugando ahora</h2>
+        <h2>Jugando ahora</h2>
         <div class="car-nav"><button class="btn car-btn" data-dir="-1" aria-label="Anterior">‹</button><button class="btn car-btn" data-dir="1" aria-label="Siguiente">›</button></div>
       </div>
       <div id="playing-track" class="carousel"></div>
     </section>
 
-    <section id="games">
+    <section id="games" class="panel-section">
+      <div class="section-label"><span>03</span> ARCHIVO PERSONAL</div>
       <div class="section-head">
-        <h2 id="games-title">🎮 Lista de juegos</h2>
+        <h2 id="games-title">Lista de juegos</h2>
         <div class="games-head-btns">
-          <div id="gl-mode" class="gl-mode" role="tablist" hidden><button class="btn gl-btn active" data-gl="list" role="tab">🎮 Mi lista</button><button class="btn gl-btn" data-gl="recent" role="tab" hidden>🕒 Recientes</button><button class="btn gl-btn" data-gl="most" role="tab" hidden>🏆 Más jugados</button><button class="btn gl-btn" data-gl="tastes" role="tab" hidden>🕸 Mis gustos</button><button class="btn gl-btn" data-gl="media" role="tab" hidden>🎬 Entretenimiento</button></div>
-          <button id="suggest-btn" class="btn btn-accent">💡 Sugerir un juego</button>
+          <div id="gl-mode" class="gl-mode" role="tablist" hidden><button class="btn gl-btn active" data-gl="list" role="tab">Mi lista</button><button class="btn gl-btn" data-gl="recent" role="tab" hidden>Recientes</button><button class="btn gl-btn" data-gl="most" role="tab" hidden>Más jugados</button><button class="btn gl-btn" data-gl="tastes" role="tab" hidden>Mis gustos</button><button class="btn gl-btn" data-gl="media" role="tab" hidden>Entretenimiento</button></div>
+          <button id="suggest-btn" class="btn btn-accent">＋ Sugerir un juego</button>
         </div>
       </div>
       <div id="most-list" class="most-list" hidden></div>
@@ -62,7 +75,7 @@
         <input id="game-search" type="search" placeholder="Buscar juego…" />
         <select id="game-platform"><option value="">Todas las plataformas</option></select>
         <div class="sortbtns" role="group" aria-label="Orden">
-          <button class="btn sort-btn active" data-sort="az">A-Z</button>
+          <button class="btn sort-btn active" data-sort="az">A–Z</button>
           <button class="btn sort-btn" data-sort="newest">Más recientes ↓</button>
           <button class="btn sort-btn" data-sort="changed">Último cambio ↓</button>
           <button class="btn sort-btn" data-sort="oldest">Más antiguos ↑</button>
@@ -77,12 +90,13 @@
   <aside id="sponsors" class="sponsors" hidden aria-label="Patrocinadores"></aside>
   </div>
 
-  <footer class="footer"><span id="updated"></span></footer>
+  <footer class="footer"><span id="updated"></span><span class="footer-mark">JACKGOLDWIND <i>◆</i> PLAY WITH HONOR</span></footer>
 
   <div id="suggest-modal" class="modal" hidden>
     <div class="modal-box">
       <button id="suggest-close" class="close" aria-label="Cerrar">✕</button>
-      <h3>💡 Sugerir un juego</h3>
+      <div class="section-label"><span>COMMUNITY</span> TU PROPUESTA</div>
+      <h3>Sugerir un juego</h3>
       <p class="muted">Se abrirá GitHub para enviar tu sugerencia (necesitas iniciar sesión ahí — así evitamos el spam). Máximo 5 sugerencias por día desde este navegador.</p>
       <label for="sg-name">Nombre del juego</label>
       <input id="sg-name" type="text" autocomplete="off" placeholder="Empieza a escribir…" />
