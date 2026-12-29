@@ -264,6 +264,7 @@
       if (t.fontBody && !t.font) r.setProperty("--font", `"${t.fontBody}", system-ui, sans-serif`);
     }
     const cl = document.body.classList;
+    if (t.preset) cl.add("theme-" + t.preset);
     if (t.motif && t.motif !== "none") cl.add("motif-" + t.motif);
     if (t.shape) cl.add("shape-" + t.shape);
     if (t.nova) {
