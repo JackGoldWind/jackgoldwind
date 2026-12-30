@@ -695,12 +695,10 @@
   const MT = { anime: "📺 Anime", manga: "📖 Manga", serie: "🎞 Serie", pelicula: "🎬 Película" };
   const MS = { viendo: "▶ Viendo", pendiente: "🕒 Pendiente", terminado: "✅ Visto", pausa: "⏸ En pausa", abandonado: "✕ Abandonado", sugerido: "💡 Sugerido" };
   // v1.93: un menú: por omisión “Viendo y visto” y de ahí se cambia a lo demás (antes había que prender y apagar varios botones).
-  // “Por saga” se queda como lo dejó quien visita. Siempre de lo más reciente a lo más viejo.
+  // “Por saga” se queda como lo dejó quien visita; el filtro y el orden no se recuerdan: al entrar siempre se ve lo reciente.
   const mState = { type: "", view: "main", q: "", saga: true };
   try {
-    mState.view = localStorage.getItem("vg-media-view") || "main";
     mState.saga = localStorage.getItem("vg-media-saga") !== "off";
-    mState.sort = localStorage.getItem("vg-media-sort") || "";
   } catch (e) {}
   function sagas(list) {
     const byGroup = new Map();
@@ -769,16 +767,10 @@
     sec.querySelectorAll("[data-mt]").forEach((b) => b.addEventListener("click", () => ((mState.type = b.dataset.mt), renderMedia())));
     sec.querySelector("#media-sort").addEventListener("change", (e) => {
       mState.sort = e.target.value;
-      try {
-        localStorage.setItem("vg-media-sort", mState.sort);
-      } catch (x) {}
       renderMedia();
     });
     sec.querySelector("#media-view-sel").addEventListener("change", (e) => {
       mState.view = e.target.value;
-      try {
-        localStorage.setItem("vg-media-view", mState.view);
-      } catch (x) {}
       renderMedia();
     });
     sec.querySelector("#media-saga").addEventListener("change", (e) => {
